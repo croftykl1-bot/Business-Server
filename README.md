@@ -1,73 +1,77 @@
-# React + TypeScript + Vite
+# PortalCraft 🚀
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Custom, fully automated client portals for service professionals.**
 
-Currently, two official plugins are available:
+Built with Vite + React + TypeScript + Tailwind CSS. Powered by Supabase + Stripe.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Quick Start
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev    # Dev server on http://localhost:3000
+npm run build  # Production build to dist/
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Routes
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Path | Description |
+|------|-------------|
+| `/` | PortalCraft landing page (marketing site) |
+| `/demo` | Lens & Light Photography — demo client portal |
+| `/demo/dashboard` | Project dashboard with milestones |
+| `/demo/intake` | Client intake form |
+| `/demo/files` | File sharing interface |
+| `/demo/payments` | Payment collection (Stripe) |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Building a Client Portal
+
+**Estimated time: 2–4 hours per client.**
+
+1. Copy the business coach template:
+   ```bash
+   cp -r src/templates/business-coach src/clients/<client-name>
+   ```
+
+2. Edit `src/clients/<client-name>/config.ts` with their branding, pricing, and form fields.
+
+3. Generate the portal and deploy on port 3000.
+
+See `docs/72-hour-portal-setup.md` for the full process.
+
+## Tech Stack
+
+- **Frontend:** Vite 8 + React 19 + TypeScript
+- **Styling:** Tailwind CSS v4
+- **Routing:** React Router v6
+- **Auth & DB:** Supabase (optional, per client)
+- **Payments:** Stripe (optional, per client)
+
+## Project Structure
+
 ```
+src/
+├── App.tsx              # Main router
+├── main.tsx             # Entry point
+├── index.css            # Global styles + Tailwind
+├── pages/               # Page components
+│   ├── Home.tsx         # PortalCraft landing page
+│   ├── DemoHome.tsx     # Demo portal overview
+│   ├── Dashboard.tsx    # Project dashboard
+│   ├── IntakeForm.tsx   # Client intake form
+│   ├── FileSharing.tsx  # File upload/sharing
+│   └── Payments.tsx     # Payment management
+├── components/          # Shared components
+│   └── DemoSidebar.tsx  # Demo portal sidebar
+├── templates/           # Reusable client templates
+│   └── business-coach/
+│       └── config.ts    # Configurable template
+└── clients/             # Generated client portals
+```
+
+## GitHub
+
+Repository: https://github.com/croftykl1-bot/Business-Server
+
+## License
+
+Proprietary — PortalCraft Inc.
